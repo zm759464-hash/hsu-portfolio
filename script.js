@@ -121,12 +121,15 @@ const translations = {
     "modal.havenlyManagement": "HAVENLY — အိမ်ခြံမြေ စီမံခန့်ခွဲမှု",
     "modal.havenlyWorkflow": "HAVENLY — အငှားလုပ်ငန်းစဉ်",
     "modal.library": "စာကြည့်တိုက်စနစ် — မျက်နှာပြင်ပုံ",
-    "toast.cv": "CV ဒေါင်းလုဒ် စတင်နေပါသည်။"
+    "toast.cv": "CV ကို ဒေါင်းလုဒ်လုပ်နေပါသည်..."
   }
 };
 
 const languageToggle = document.querySelector("#language-toggle");
 const themeToggle = document.querySelector("#theme-toggle");
+const downloadCvLink = document.querySelector("#download-cv");
+const toast = document.querySelector("#toast");
+let cvToastTimer;
 const themeTranslations = {
   en: {
     switchLanguage: "Switch to Myanmar",
@@ -665,6 +668,22 @@ languageToggle.addEventListener("click", () => {
 
 themeToggle.addEventListener("click", () => {
   applyTheme(currentTheme === "dark" ? "light" : "dark");
+});
+
+downloadCvLink.addEventListener("click", (event) => {
+  event.preventDefault();
+
+  toast.classList.add("show");
+  window.clearTimeout(cvToastTimer);
+  cvToastTimer = window.setTimeout(() => toast.classList.remove("show"), 2400);
+
+  const downloadFrame = document.createElement("iframe");
+  downloadFrame.style.display = "none";
+  downloadFrame.setAttribute("aria-hidden", "true");
+  downloadFrame.tabIndex = -1;
+  downloadFrame.src = "https://hsu-portfolio-delta.vercel.app/assets/cv.pdf";
+  document.body.appendChild(downloadFrame);
+  window.setTimeout(() => downloadFrame.remove(), 60000);
 });
 
 const menuToggle = document.querySelector(".menu-toggle");
