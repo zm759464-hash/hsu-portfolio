@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-language="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Hsu Tharaphee Zaw, Web Developer Intern and full-stack web developer." data-i18n-attr="content" data-i18n="meta.description">
+  <title data-i18n="meta.title">Hsu Tharaphee Zaw | Web Developer Intern</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop stop-color=%22%23f8dfb5%22%2F%3E%3Cstop offset=%22.48%22 stop-color=%22%23bd7685%22%2F%3E%3Cstop offset=%221%22 stop-color=%22%23f2d5a5%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect x=%223%22 y=%223%22 width=%2258%22 height=%2258%22 rx=%2218%22 fill=%22%231b101b%22 stroke=%22url(%23g)%22 stroke-width=%222.5%22%2F%3E%3Cpath d=%22M12 12h40v40H12z%22 fill=%22none%22 stroke=%22%23f8dfb5%22 stroke-opacity=%22.16%22%2F%3E%3Ctext x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2235%22 font-weight=%22700%22 fill=%22url(%23g)%22%3EH%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true">
+    <span id="scroll-progress-bar"></span>
+  </div>
+
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation" data-i18n-aria="nav.primary">
+      <a class="brand" href="#top" aria-label="Hsu Tharaphee Zaw, home" data-i18n-aria="brand.home">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span>Hsu Tharaphee Zaw</span>
+      </a>
+
+      <div class="nav-menu" id="nav-menu">
+        <a href="#top" data-i18n="nav.home">Home</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </div>
+
+      <div class="nav-controls">
+        <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Myanmar" data-i18n-aria="language.switch">
+          <span class="language-option" data-language-option="en">EN</span>
+          <span class="language-divider" aria-hidden="true">/</span>
+          <span class="language-option" data-language-option="my">မြန်မာ</span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" data-i18n-aria="theme.switchLight">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"></path>
+          </svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu" data-i18n-aria="menu.open">
+        <span></span>
+        <span></span>
+        <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" data-od-id="hero">
+      <span class="hero-orb hero-orb-one" aria-hidden="true"></span>
+      <span class="hero-orb hero-orb-two" aria-hidden="true"></span>
+      <div class="hero-grid container">
+        <div class="hero-content">
+          <p class="eyebrow"><span></span><span class="eyebrow-label" data-i18n="hero.availability">Available for Web Developer Internships</span></p>
+          <h1>
+            Hsu Tharaphee Zaw
+          </h1>
+          <p class="role">
+            <span class="role-rotator" id="hero-role-text" aria-hidden="true">Web Developer Intern (Full-Stack Web Developer)</span>
+            <svg class="typing-pencil" id="hero-role-pencil" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m3.2 20.8 3.9-.9L19.7 7.3l-3-3L4.1 16.9l-.9 3.9Z"></path>
+              <path d="m14.7 6.3 3 3"></path>
+              <path d="m3.2 20.8 3.9-.9-.9-3-3 3.9Z"></path>
+            </svg>
+            <span class="role-announcement" id="hero-role-announcement" aria-live="polite" aria-atomic="true">Web Developer Intern (Full-Stack Web Developer)</span>
+          </p>
+          <p class="intro" data-i18n="hero.intro">Final-year Computer Science student focused on full-stack web development with PHP, MySQL, and modern JavaScript.</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="assets/cv.pdf" id="download-cv" download="Hsu-Tharaphee-Zaw-CV.pdf">
+              <span data-i18n="hero.download">Download CV</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0 5-5m-5 5L7 10M5 21h14" />
+              </svg>
+            </a>
+            <a class="button button-secondary" href="mailto:hsutharaphezaw@gmail.com">
+              <span data-i18n="hero.contact">Contact Me</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-5-5 5 5-5 5" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-meta" aria-label="Developer highlights" data-i18n-aria="hero.highlights">
+            <div>
+              <strong data-i18n="hero.mobile">Front-end</strong>
+              <span data-i18n="hero.mobileDetail">HTML, CSS, JavaScript</span>
+            </div>
+            <div>
+              <strong data-i18n="hero.web">Back-end</strong>
+              <span data-i18n="hero.webDetail">PHP, MySQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-glow" aria-hidden="true"></div>
+          <div class="profile-ripples" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="profile-frame">
+            <img class="profile-photo" src="assets/profile.png" alt="Hsu Tharaphee Zaw" data-i18n-attr="alt" data-i18n="hero.photoAlt" width="960" height="1280">
+          </div>
+          <div class="status-card">
+            <span class="status-dot" aria-hidden="true"></span>
+            <div>
+              <small data-i18n="hero.focus">Current focus</small>
+              <strong data-i18n="hero.focusDetail">Full-Stack Web</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about" data-od-id="about">
+      <div class="section-shell container">
+        <div class="section-heading">
+          <p class="section-eyebrow" data-i18n="about.eyebrow">01 / About Me</p>
+          <h2 data-i18n="about.title">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card about-card-primary">
+            <p class="about-bio">
+              <span id="about-bio-text" data-i18n="about.lead" aria-hidden="true">Final-year Computer Science student focused on Web Development. Built full-stack academic applications with PHP, MySQL, and modern JavaScript; eager to bring these skills to a Web Developer Internship.</span>
+              <svg class="about-pencil" id="about-bio-pencil" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m3.2 20.8 3.9-.9L19.7 7.3l-3-3L4.1 16.9l-.9 3.9Z"></path>
+                <path d="m14.7 6.3 3 3"></path>
+                <path d="m3.2 20.8 3.9-.9-.9-3-3 3.9Z"></path>
+              </svg>
+              <span class="about-bio-announcement" id="about-bio-announcement" data-i18n="about.lead" aria-live="polite" aria-atomic="true">Final-year Computer Science student focused on Web Development. Built full-stack academic applications with PHP, MySQL, and modern JavaScript; eager to bring these skills to a Web Developer Internship.</span>
+            </p>
+          </div>
+
+          <div class="about-card about-card-details education-card">
+            <span class="education-orbit" aria-hidden="true"><span></span></span>
+            <figure class="education-image-frame" data-education-stagger="0">
+              <img src="assets/ucsm.png" alt="University of Computer Studies (Meiktila) campus" loading="lazy" decoding="async">
+            </figure>
+            <p class="education-label" data-education-stagger="1" data-i18n="education.label">Education</p>
+            <h3 data-education-stagger="2" data-i18n="education.school">University of Computer Studies (Meiktila)</h3>
+            <p data-education-stagger="3"><strong data-i18n="education.degree">Bachelor of Computer Science (B.C.Sc.)</strong></p>
+            <p data-education-stagger="4" data-i18n="education.status">Final Year Student</p>
+            <p data-education-stagger="5" data-i18n="education.dates">2022 - Present · Expected Graduation: 2027</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section" id="skills" data-od-id="skills">
+      <div class="section-shell container">
+        <div class="section-heading skills-heading">
+          <div>
+            <p class="section-eyebrow" data-i18n="skills.eyebrow">02 / Skills</p>
+            <h2 data-i18n="skills.title">Skills &amp; Strengths</h2>
+          </div>
+          <p class="section-summary" data-i18n="skills.summary">Core technologies, tools, and strengths.</p>
+        </div>
+
+        <div class="skills-grid" aria-label="CV skills and strengths" data-i18n-aria="skills.aria">
+          <article class="skill-card skill-group">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+              </svg>
+            </span>
+            <div class="skill-group-content">
+              <h3 data-i18n="skills.web">Web Development</h3>
+              <div class="skill-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            </div>
+          </article>
+          <article class="skill-card skill-group">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="8" ry="3" />
+                <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+              </svg>
+            </span>
+            <div class="skill-group-content">
+              <h3 data-i18n="skills.databases">Databases</h3>
+              <div class="skill-tags"><span>MySQL</span><span>phpMyAdmin</span></div>
+            </div>
+          </article>
+          <article class="skill-card skill-group">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />
+              </svg>
+            </span>
+            <div class="skill-group-content">
+              <h3 data-i18n="skills.programming">Programming</h3>
+              <div class="skill-tags"><span>C#</span><span>Python</span><span>PHP</span><span>Java</span></div>
+            </div>
+          </article>
+          <article class="skill-card skill-group">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 6.5a5 5 0 0 0-6.1 6.1L3 18a2.1 2.1 0 0 0 3 3l5.4-5.4a5 5 0 0 0 6.1-6.1l-3 3-3-3 3-3Z" />
+              </svg>
+            </span>
+            <div class="skill-group-content">
+              <h3 data-i18n="skills.tools">Tools</h3>
+              <div class="skill-tags"><span>Git</span><span>GitHub</span><span>XAMPP</span></div>
+            </div>
+          </article>
+          <article class="skill-card skill-group">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.6 8.6 0 0 1-3.2-.6L4 20l1.5-3.8A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z" />
+                <path d="M8 11h.01M12 11h.01M16 11h.01" />
+              </svg>
+            </span>
+            <div class="skill-group-content">
+              <h3 data-i18n="skills.soft">Soft Skills</h3>
+              <div class="skill-tags"><span data-i18n="skills.communication">Communication</span><span data-i18n="skills.taskManagement">Task Management</span></div>
+            </div>
+          </article>
+          <article class="skill-card skill-group">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+              </svg>
+            </span>
+            <div class="skill-group-content">
+              <h3 data-i18n="skills.languages">Languages</h3>
+              <div class="skill-tags"><span data-i18n="skills.english">English</span><span data-i18n="skills.burmese">Burmese</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projects" data-od-id="projects">
+      <div class="section-shell container">
+        <div class="section-heading projects-heading">
+          <div>
+            <p class="section-eyebrow" data-i18n="projects.eyebrow">03 / Projects</p>
+            <h2 data-i18n="projects.title">Selected work.</h2>
+          </div>
+          <p class="section-summary" data-i18n="projects.summary">Selected full-stack web and computer-vision work.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-preview project-image-preview">
+              <img class="project-screenshot" src="assets/rental1.png" alt="HAVENLY rental apartment management dashboard" data-i18n-attr="alt" data-i18n="projects.rentalAlt" width="1920" height="907">
+            </div>
+            <div class="project-content">
+              <p class="project-number" data-i18n="projects.number1">Project 01</p>
+              <h3 data-i18n="projects.title1">Rental Apartment Management System (HAVENLY)</h3>
+              <p class="project-description" data-i18n="projects.description1">Web system for managing apartment rentals and property workflows.</p>
+              <div class="tech-stack" aria-label="Technologies used" data-i18n-aria="projects.stack">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span>
+              </div>
+              <div class="project-actions">
+                <a class="project-link" href="https://github.com/hsutharaphezaw-sys" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-i18n-aria="projects.githubAria">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 3.77 5.07 5.07 0 0 0 19.91 0S18.73-.35 16 1.48a13.38 13.38 0 0 0-7 0C6.27-.35 5.09 0 5.09 0A5.07 5.07 0 0 0 5 3.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 17.13V21" /></svg>
+                  <span data-i18n="projects.github">GitHub</span>
+                </a>
+                <button class="project-link project-link-demo" type="button" data-gallery="havenly">
+                  <span data-i18n="projects.liveDemo">Live Demo</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview project-image-preview">
+              <img class="project-screenshot" src="assets/library1.png" alt="Distributed Library Management System screenshot" data-i18n-attr="alt" data-i18n="projects.libraryAlt" width="1849" height="910">
+            </div>
+            <div class="project-content">
+              <p class="project-number" data-i18n="projects.number2">Project 02</p>
+              <h3 data-i18n="projects.title2">Distributed Library Management System</h3>
+              <p class="project-description" data-i18n="projects.description2">
+                Built a full-stack web application using PHP and MySQL featuring user authentication and real-time book inventory tracking.
+              </p>
+              <div class="tech-stack" aria-label="Technologies used" data-i18n-aria="projects.stack">
+                <span>PHP</span><span>MySQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+              <div class="project-actions">
+                <a class="project-link" href="https://github.com/hsutharaphezaw-sys" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-i18n-aria="projects.githubAria">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 3.77 5.07 5.07 0 0 0 19.91 0S18.73-.35 16 1.48a13.38 13.38 0 0 0-7 0C6.27-.35 5.09 0 5.09 0A5.07 5.07 0 0 0 5 3.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 17.13V21" /></svg>
+                  <span data-i18n="projects.github">GitHub</span>
+                </a>
+                <button class="project-link project-link-demo" type="button" data-gallery="library">
+                  <span data-i18n="projects.liveDemo">Live Demo</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview project-illustration attendance-illustration">
+              <svg class="project-art" viewBox="0 0 560 320" role="img" aria-labelledby="attendance-title attendance-desc">
+                <title id="attendance-title" data-i18n="projects.attendanceArtTitle">Student Attendance Web Application</title>
+                <desc id="attendance-desc" data-i18n="projects.attendanceArtDesc">A responsive web attendance dashboard with a daily register, student records, and attendance summary.</desc>
+                <rect x="48" y="34" width="464" height="252" rx="18" fill="#0b1020" stroke="#60a5fa" stroke-width="2"/>
+                <path d="M48 72h464" stroke="#334155" stroke-width="1"/>
+                <circle cx="70" cy="53" r="5" fill="#fb7185"/>
+                <circle cx="88" cy="53" r="5" fill="#fbbf24"/>
+                <circle cx="106" cy="53" r="5" fill="#34d399"/>
+                <rect x="134" y="46" width="296" height="14" rx="7" fill="#172033"/>
+                <rect x="66" y="88" width="124" height="178" rx="10" fill="#111827"/>
+                <text x="81" y="112" fill="#f8fafc" font-size="11" font-family="Arial" font-weight="700" data-i18n="svg.attendanceDashboard">Attendance Dashboard</text>
+                <rect x="80" y="128" width="94" height="27" rx="6" fill="#60a5fa" opacity=".2"/>
+                <text x="91" y="146" fill="#93c5fd" font-size="9" font-family="Arial" data-i18n="svg.dailyRegister">Daily Register</text>
+                <text x="91" y="178" fill="#aab5c8" font-size="9" font-family="Arial" data-i18n="svg.studentRecords">Student Records</text>
+                <text x="91" y="205" fill="#aab5c8" font-size="9" font-family="Arial" data-i18n="svg.reports">Reports</text>
+                <text x="208" y="106" fill="#f8fafc" font-size="13" font-family="Arial" font-weight="700" data-i18n="svg.dailyAttendance">Daily Attendance</text>
+                <text x="208" y="124" fill="#aab5c8" font-size="9" font-family="Arial" data-i18n="svg.classSection">Computer Science · Section A</text>
+                <rect x="208" y="140" width="282" height="32" rx="6" fill="#172033"/>
+                <text x="222" y="160" fill="#aab5c8" font-size="9" font-family="Arial" data-i18n="svg.studentName">Student</text>
+                <text x="378" y="160" fill="#aab5c8" font-size="9" font-family="Arial" data-i18n="svg.status">Status</text>
+                <rect x="208" y="180" width="282" height="28" rx="5" fill="#111827"/>
+                <text x="222" y="198" fill="#f8fafc" font-size="9" font-family="Arial" data-i18n="svg.studentOne">Student 01</text>
+                <text x="378" y="198" fill="#34d399" font-size="9" font-family="Arial" data-i18n="svg.present">Present</text>
+                <rect x="208" y="214" width="282" height="28" rx="5" fill="#111827"/>
+                <text x="222" y="232" fill="#f8fafc" font-size="9" font-family="Arial" data-i18n="svg.studentTwo">Student 02</text>
+                <text x="378" y="232" fill="#fbbf24" font-size="9" font-family="Arial" data-i18n="svg.pending">Pending</text>
+                <rect x="208" y="250" width="94" height="22" rx="6" fill="#60a5fa"/>
+                <text x="222" y="265" fill="#08111f" font-size="8" font-family="Arial" font-weight="700" data-i18n="svg.saveAttendance">Save Attendance</text>
+              </svg>
+            </div>
+            <div class="project-content">
+              <p class="project-number" data-i18n="projects.number3">Project 03</p>
+              <h3 data-i18n="projects.title3">Student Attendance Checking Application</h3>
+              <p class="project-description" data-i18n="projects.description3">
+                Developed an intuitive web interface with HTML, CSS, JavaScript, and PHP to record and track daily student attendance.
+              </p>
+              <div class="tech-stack" aria-label="Technologies used" data-i18n-aria="projects.stack">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span>
+              </div>
+              <div class="project-actions">
+                <a class="project-link" href="https://github.com/hsutharaphezaw-sys" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-i18n-aria="projects.githubAria">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 3.77 5.07 5.07 0 0 0 19.91 0S18.73-.35 16 1.48a13.38 13.38 0 0 0-7 0C6.27-.35 5.09 0 5.09 0A5.07 5.07 0 0 0 5 3.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 17.13V21" /></svg>
+                  <span data-i18n="projects.github">GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview project-illustration game-illustration">
+              <svg class="project-art" viewBox="0 0 560 320" role="img" aria-labelledby="game-title game-desc">
+                <title id="game-title" data-i18n="projects.gameArtTitle">Gesture-controlled car game illustration</title>
+                <desc id="game-desc" data-i18n="projects.gameArtDesc">A racing car on a neon track controlled by a hand gesture detected by a camera.</desc>
+                <path d="M54 263c52-27 56-94 113-113 57-19 74 40 122 22 55-20 62-111 141-123 34-5 57 8 79 24" fill="none" stroke="#60a5fa" stroke-opacity=".2" stroke-width="28" stroke-linecap="round"/>
+                <path d="M54 263c52-27 56-94 113-113 57-19 74 40 122 22 55-20 62-111 141-123 34-5 57 8 79 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="8 10" stroke-linecap="round"/>
+                <g transform="translate(202 142) rotate(-12)">
+                  <path d="M-51 26-40-8q4-12 17-12h43q13 0 17 12l14 34v34h-102Z" fill="#172033" stroke="#60a5fa" stroke-width="2"/>
+                  <path d="m-31-8 7-15h31l8 15Z" fill="#60a5fa" fill-opacity=".26" stroke="#60a5fa" stroke-width="1.5"/>
+                  <path d="M-40 12h80M-31 45h62" stroke="#60a5fa" stroke-width="2"/>
+                  <circle cx="-30" cy="39" r="6" fill="#0b1020" stroke="#93c5fd" stroke-width="2"/>
+                  <circle cx="30" cy="39" r="6" fill="#0b1020" stroke="#93c5fd" stroke-width="2"/>
+                  <path d="M-19 26h38" stroke="#f8fafc" stroke-opacity=".7" stroke-width="2"/>
+                </g>
+                <rect x="365" y="126" width="118" height="108" rx="16" fill="#111827" stroke="#334155"/>
+                <rect x="380" y="141" width="88" height="57" rx="9" fill="#0b1020" stroke="#60a5fa" stroke-opacity=".45"/>
+                <path d="M419 185v-19m0 0v-12m0 12 9-7m-9 10 12-3m-12 7 9 2m-9-9-8-7" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="424" cy="209" r="3" fill="#60a5fa"/>
+                <text x="384" y="225" fill="#aab5c8" font-size="8" font-family="Arial" data-i18n="svg.gestureTracking">GESTURE TRACKING</text>
+                <text x="71" y="82" fill="#f8fafc" font-size="11" font-family="Arial" font-weight="700" data-i18n="svg.cameraInput">CAMERA INPUT</text>
+                <circle cx="107" cy="105" r="19" fill="#172033" stroke="#60a5fa" stroke-opacity=".7"/>
+                <path d="M101 110v-13m6 13V91m6 19V98m-12 0-6-4m6 12 12 5" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="project-content">
+              <p class="project-number" data-i18n="projects.number4">Project 04</p>
+              <h3 data-i18n="projects.title4">Gesture-Controlled Car Game</h3>
+              <p class="project-description" data-i18n="projects.description4">
+                Developed a desktop game using Python and OpenCV, implementing computer vision algorithms to control the car via real-time hand gestures.
+              </p>
+              <div class="tech-stack" aria-label="Technologies used" data-i18n-aria="projects.stack">
+                <span>Python</span><span>OpenCV</span>
+              </div>
+              <div class="project-actions">
+                <a class="project-link" href="https://github.com/hsutharaphezaw-sys" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-i18n-aria="projects.githubAria">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 3.77 5.07 5.07 0 0 0 19.91 0S18.73-.35 16 1.48a13.38 13.38 0 0 0-7 0C6.27-.35 5.09 0 5.09 0A5.07 5.07 0 0 0 5 3.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 17.13V21" /></svg>
+                  <span data-i18n="projects.github">GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" data-od-id="contact">
+      <div class="section-shell container">
+        <div class="contact-grid">
+          <div class="contact-copy">
+            <p class="section-eyebrow" data-i18n="contact.eyebrow">04 / Contact</p>
+            <h2 data-i18n="contact.title">Let’s build something useful.</h2>
+            <p class="contact-intro" data-i18n="contact.intro">Open to Web Developer Internship opportunities and project discussions.</p>
+
+            <div class="contact-links" aria-label="Direct contact links" data-i18n-aria="contact.links">
+              <a class="contact-link" href="tel:+959405059136">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.8 2.1Z" />
+                  </svg>
+                </span>
+                <span>
+                  <small data-i18n="contact.phoneLabel">Phone</small>
+                  <strong>09-405059136</strong>
+                </span>
+              </a>
+
+              <a class="contact-link" href="mailto:hsutharaphezaw@gmail.com">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m4 7 8 6 8-6" />
+                  </svg>
+                </span>
+                <span>
+                  <small data-i18n="contact.email">Email</small>
+                  <strong>hsutharaphezaw@gmail.com</strong>
+                </span>
+              </a>
+
+              <div class="contact-link contact-location" role="group" aria-label="Location" data-i18n-aria="contact.locationAria">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                </span>
+                <span>
+                  <small data-i18n="contact.locationLabel">Location</small>
+                  <strong data-i18n="contact.location">Chauk, Magway</strong>
+                </span>
+              </div>
+
+              <a class="contact-link" href="https://t.me/hsutharaphezaw" target="_blank" rel="noopener noreferrer">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M21 4 3.7 11.2c-1.2.5-1.2 1.1-.2 1.4l4.4 1.4 1.7 5.2c.2.6.1.8.8.8.5 0 .8-.2 1.1-.5l2.2-2.1 4.5 3.3c.8.5 1.4.2 1.6-.8L22 5.6c.3-1.3-.5-1.9-1-1.6Z" />
+                    <path d="m8.2 14.1 9.7-6.1-8.1 7.1" />
+                  </svg>
+                </span>
+                <span>
+                  <small data-i18n="contact.telegram">Telegram</small>
+                  <strong data-i18n="contact.telegramAction">Chat on Telegram</strong>
+                </span>
+              </a>
+
+              <a class="contact-link" href="https://github.com/hsutharaphezaw-sys" target="_blank" rel="noopener noreferrer">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 3.77 5.07 5.07 0 0 0 19.91 0S18.73-.35 16 1.48a13.38 13.38 0 0 0-7 0C6.27-.35 5.09 0 5.09 0A5.07 5.07 0 0 0 5 3.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 17.13V21" />
+                  </svg>
+                </span>
+                <span>
+                  <small data-i18n="contact.github">GitHub</small>
+                  <strong data-i18n="contact.githubAction">View GitHub Profile</strong>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form" aria-busy="false">
+            <div class="form-row">
+              <label for="name" data-i18n="form.name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" data-i18n-attr="placeholder" data-i18n="form.namePlaceholder" autocomplete="name" required>
+            </div>
+            <div class="form-row">
+              <label for="email" data-i18n="form.email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" data-i18n-attr="placeholder" data-i18n="form.emailPlaceholder" autocomplete="email" required>
+            </div>
+            <div class="form-row">
+              <label for="subject" data-i18n="form.subject">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="Project or opportunity" data-i18n-attr="placeholder" data-i18n="form.subjectPlaceholder">
+            </div>
+            <div class="form-row">
+              <label for="message" data-i18n="form.message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." data-i18n-attr="placeholder" data-i18n="form.messagePlaceholder" required></textarea>
+            </div>
+            <button class="button button-primary form-submit" type="submit">
+              <span data-i18n="form.send">Send Message</span>
+              <span class="form-spinner" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-5-5 5 5-5 5" />
+              </svg>
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+      <div class="contact-toast" id="contact-toast" aria-hidden="true">
+        <span class="contact-toast-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
+        </span>
+        <span id="contact-toast-message"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <p data-i18n="footer.copyright">© 2026 Hsu Tharaphee Zaw. All rights reserved.</p>
+      <a href="#top" aria-label="Back to top" data-i18n-aria="footer.backToTop" data-i18n="footer.backToTop">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="project-lightbox" id="project-lightbox" aria-label="Project screenshots" data-i18n-aria="modal.label">
+    <div class="lightbox-panel">
+      <button class="lightbox-close" type="button" aria-label="Close image viewer" data-i18n-aria="modal.close">&times;</button>
+      <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image" data-i18n-aria="modal.previous">&#8592;</button>
+      <figure class="lightbox-figure">
+        <img class="lightbox-image" src="assets/rental1.png" alt="Project screenshot" data-i18n-attr="alt" data-i18n="modal.imageAlt">
+        <figcaption class="lightbox-caption"></figcaption>
+      </figure>
+      <button class="lightbox-nav lightbox-next" type="button" aria-label="Next image" data-i18n-aria="modal.next">&#8594;</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span data-i18n="toast.cv">Your CV download is starting.</span>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" data-i18n-aria="footer.backToTop">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 19V5m-7 7 7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="./script.js"></script>
+</body>
+</html>
