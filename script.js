@@ -127,6 +127,7 @@ const translations = {
 
 const languageToggle = document.querySelector("#language-toggle");
 const themeToggle = document.querySelector("#theme-toggle");
+const downloadCvLink = document.querySelector("#download-cv");
 const themeTranslations = {
   en: {
     switchLanguage: "Switch to Myanmar",
@@ -665,6 +666,47 @@ languageToggle.addEventListener("click", () => {
 
 themeToggle.addEventListener("click", () => {
   applyTheme(currentTheme === "dark" ? "light" : "dark");
+});
+
+downloadCvLink.addEventListener("click", async (event) => {
+  const fallbackWindow = window.open(downloadCvLink.href, "_blank");
+  if (!fallbackWindow || fallbackWindow.closed) {
+    return;
+  }
+
+  fallbackWindow.opener = null;
+  event.preventDefault();
+
+  try {
+    const response = await fetch(downloadCvLink.href);
+    if (!response.ok) {
+      throw new Error(`CV request failed with status ${response.status}`);
+    }
+
+    const cvBlob = await response.blob();
+    if (cvBlob.size === 0) {
+      throw new Error("The CV download returned an empty file");
+    }
+
+    const blobUrl = URL.createObjectURL(cvBlob);
+    const downloadLink = document.createElement("a");
+    downloadLink.href = blobUrl;
+    downloadLink.download = "Hsu_Tharaphee_Zaw_CV.pdf";
+    downloadLink.style.position = "fixed";
+    downloadLink.style.left = "-9999px";
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+    window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+  } catch (error) {
+    console.error("CV download failed; the direct PDF tab remains available.", error);
+    if (fallbackWindow.closed) {
+      const recoveryWindow = window.open(downloadCvLink.href, "_blank");
+      if (!recoveryWindow) {
+        window.location.assign(downloadCvLink.href);
+      }
+    }
+  }
 });
 
 const menuToggle = document.querySelector(".menu-toggle");
