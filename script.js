@@ -673,6 +673,11 @@ themeToggle.addEventListener("click", () => {
 downloadCvLink.addEventListener("click", (event) => {
   event.preventDefault();
 
+  if (/Telegram|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line|Viber|wv/i.test(navigator.userAgent)) {
+    window.location.href = "https://hsu-portfolio-delta.vercel.app/assets/cv.pdf";
+    return;
+  }
+
   toast.classList.add("show");
   window.clearTimeout(cvToastTimer);
   cvToastTimer = window.setTimeout(() => toast.classList.remove("show"), 2400);
