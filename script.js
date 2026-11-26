@@ -110,9 +110,6 @@ const translations = {
     "form.message": "အကြောင်းအရာ အသေးစိတ်",
     "form.messagePlaceholder": "သင့်ပရောဂျက်အကြောင်း ပြောပြပါ...",
     "form.send": "မက်ဆေ့ချ် ပေးပို့ရန်",
-    "form.sending": "မက်ဆေ့ချ် ပေးပို့နေပါသည်...",
-    "form.success": "မက်ဆေ့ချ်ကို အောင်မြင်စွာ ပေးပို့ပြီးပါပြီ။ မကြာမီ ဆက်သွယ်ပါမည်။",
-    "form.error": "မက်ဆေ့ချ် ပေးပို့မရခဲ့ပါ။ ထပ်ကြိုးစားပါ သို့မဟုတ် အီးမေးလ်မှ တိုက်ရိုက်ဆက်သွယ်ပါ။",
     "footer.copyright": "© 2026 Hsu Tharaphee Zaw။ မူပိုင်ခွင့်အားလုံး ရယူထားသည်။",
     "footer.backToTop": "စာမျက်နှာထိပ်သို့ ပြန်သွားရန် ↑",
     "modal.label": "ပရောဂျက်ပုံများ",
@@ -124,8 +121,7 @@ const translations = {
     "modal.havenlyManagement": "HAVENLY — အိမ်ခြံမြေ စီမံခန့်ခွဲမှု",
     "modal.havenlyWorkflow": "HAVENLY — အငှားလုပ်ငန်းစဉ်",
     "modal.library": "စာကြည့်တိုက်စနစ် — မျက်နှာပြင်ပုံ",
-    "toast.cv": "CV ဒေါင်းလုဒ် စတင်နေပါသည်။",
-    "mail.subject": "ပရိုဖိုင်မှ စုံစမ်းမေးမြန်းမှု"
+    "toast.cv": "CV ဒေါင်းလုဒ် စတင်နေပါသည်။"
   }
 };
 
@@ -147,24 +143,6 @@ const themeTranslations = {
     menuClose: "လမ်းညွှန်မီနူး ပိတ်ရန်"
   }
 };
-const contactForm = document.querySelector("#contact-form");
-const formStatus = document.querySelector("#form-status");
-const contactToast = document.querySelector("#contact-toast");
-const contactToastMessage = document.querySelector("#contact-toast-message");
-const contactFormMessages = {
-  en: {
-    sending: "Sending...",
-    success: "Message sent successfully. Thank you — I'll be in touch soon.",
-    error: "Your message couldn't be sent. Please try again or email me directly."
-  },
-  my: {
-    sending: translations.my["form.sending"],
-    success: translations.my["form.success"],
-    error: translations.my["form.error"]
-  }
-};
-let contactFormState = "idle";
-let contactToastTimer = null;
 const translatableNodes = [...document.querySelectorAll("[data-i18n]")];
 const englishText = new Map(translatableNodes.map((node) => [node, node.textContent]));
 const englishAttributes = new Map(
@@ -210,28 +188,6 @@ function getGraphemes(text) {
     return [...segmenter.segment(text)].map((part) => part.segment);
   }
   return Array.from(text);
-}
-
-function updateContactFormUI() {
-  if (formStatus) {
-    formStatus.textContent = contactFormMessages[currentLanguage][contactFormState] || "";
-    formStatus.dataset.state = contactFormState;
-  }
-
-  if (contactForm) {
-    contactForm.setAttribute("aria-busy", String(contactFormState === "sending"));
-    const submitButton = contactForm.querySelector(".form-submit");
-    const sendLabel = submitButton.querySelector('[data-i18n="form.send"]');
-    submitButton.disabled = contactFormState === "sending";
-    submitButton.classList.toggle("is-sending", contactFormState === "sending");
-    if (contactFormState === "sending") {
-      sendLabel.textContent = contactFormMessages[currentLanguage].sending;
-    }
-  }
-
-  if (contactToast && contactToast.classList.contains("show") && contactFormState === "success") {
-    contactToastMessage.textContent = contactFormMessages[currentLanguage].success;
-  }
 }
 
 function typeRolePhrase(phraseIndex, graphemes, graphemeIndex) {
@@ -422,7 +378,6 @@ function applyLanguage(language) {
       themeTranslations[language][menuButton.classList.contains("active") ? "menuClose" : "menuOpen"]
     );
   }
-  updateContactFormUI();
   localStorage.setItem("portfolio-language", language);
 }
 
@@ -438,9 +393,21 @@ function applyTheme(theme) {
 }
 
 function setupScrollReveal() {
-  const revealTargets = document.querySelectorAll(
-    ".hero-content, .hero-visual, .section-heading, .about-card, .skill-card, .project-card, .contact-copy, .contact-link, .contact-form"
-  );
+  const isMobileHero = window.matchMedia("(max-width: 768px)").matches;
+  const heroRevealTargets = Array.from(document.querySelectorAll(
+    isMobileHero
+      ? ".hero-content > .eyebrow, .hero-content > h1, .hero-content > .role, .hero-content > .intro, .hero-content > .hero-actions, .hero-content > .hero-meta, .hero-visual"
+      : ".hero-content, .hero-visual"
+  ));
+  if (isMobileHero) {
+    heroRevealTargets.sort((first, second) =>
+      Number(window.getComputedStyle(first).order) - Number(window.getComputedStyle(second).order)
+    );
+  }
+  const revealTargets = [
+    ...heroRevealTargets,
+    ...document.querySelectorAll(".section-heading, .about-card, .skill-card, .project-card, .contact-copy, .contact-link, .contact-form")
+  ];
   if (
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
     !("IntersectionObserver" in window)
@@ -783,71 +750,6 @@ document.addEventListener("click", (event) => {
     closeMenu();
   }
 });
-
-if (contactForm) {
-  contactForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    if (!contactForm.checkValidity()) {
-      contactForm.reportValidity();
-      return;
-    }
-
-    const formData = new FormData(contactForm);
-    const name = String(formData.get("name")).trim();
-    const email = String(formData.get("email")).trim();
-    const subject = String(formData.get("subject")).trim() ||
-      (currentLanguage === "my" ? translations.my["mail.subject"] : "Portfolio enquiry");
-    const message = String(formData.get("message")).trim();
-    const payload = {
-      name,
-      email,
-      subject,
-      message,
-      _subject: `${subject} — ${name}`,
-      _replyto: email
-    };
-
-    contactFormState = "sending";
-    updateContactFormUI();
-
-    try {
-      const response = await fetch("https://formsubmit.co/ajax/hsutharaphezaw@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify(payload)
-      });
-      const result = await response.json();
-      if (!response.ok || (result.success !== true && result.success !== "true")) {
-        throw new Error(result.message || `FormSubmit request failed with status ${response.status}`);
-      }
-
-      contactForm.reset();
-      contactFormState = "success";
-      updateContactFormUI();
-      contactToastMessage.textContent = contactFormMessages[currentLanguage].success;
-      contactToast.classList.add("show");
-      window.clearTimeout(contactToastTimer);
-      contactToastTimer = window.setTimeout(() => {
-        contactToast.classList.remove("show");
-      }, 5000);
-    } catch (error) {
-      console.error("Contact form submission failed:", error);
-      contactFormState = "error";
-      updateContactFormUI();
-    }
-  });
-
-  contactForm.addEventListener("input", () => {
-    if (contactFormState === "error") {
-      contactFormState = "idle";
-      updateContactFormUI();
-    }
-  });
-}
 
 const lightbox = document.querySelector("#project-lightbox");
 const lightboxImage = lightbox.querySelector(".lightbox-image");

@@ -5993,3 +5993,76 @@ html[data-theme="light"] .brand-mark {
   box-shadow: inset 0 0 14px rgba(185, 111, 125, 0.08), 0 4px 14px rgba(109, 65, 83, 0.12);
   text-shadow: 0 0 8px rgba(189, 118, 133, 0.18);
 }
+
+@media (max-width: 768px) {
+  .hero-grid {
+    gap: 12px;
+    padding-block: 12px 32px;
+  }
+
+  .hero-content {
+    display: contents;
+  }
+
+  .hero-content > .eyebrow {
+    order: 0;
+  }
+
+  .hero-content > h1 {
+    order: 1;
+  }
+
+  .hero-visual {
+    order: 2;
+    min-height: clamp(360px, 50vw, 400px);
+  }
+
+  .hero-content > .role {
+    order: 3;
+  }
+
+  .hero-content > .intro {
+    order: 4;
+  }
+
+  .hero-content > .hero-actions {
+    order: 5;
+  }
+
+  .hero-content > .hero-meta {
+    order: 6;
+  }
+
+  .hero-visual .status-card {
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%) translateZ(34px);
+  }
+
+  .profile-frame {
+    width: clamp(190px, 32vw, 246px);
+  }
+
+  .site-header,
+  .status-card,
+  .about-card,
+  .about-facts,
+  .about-section .about-card,
+  .skill-card,
+  .skills-section .skill-card,
+  .project-card,
+  .projects-section .project-card,
+  .contact-link,
+  .contact-form,
+  .contact-section .contact-link,
+  .contact-section .contact-form,
+  .project-lightbox::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .hero-orb {
+    filter: blur(36px);
+    animation: none;
+  }
+}
