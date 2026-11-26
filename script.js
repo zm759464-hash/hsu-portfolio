@@ -669,21 +669,16 @@ themeToggle.addEventListener("click", () => {
 });
 
 downloadCvLink.addEventListener("click", async (event) => {
-  const fallbackWindow = window.open(downloadCvLink.href, "_blank");
-  if (!fallbackWindow || fallbackWindow.closed) {
-    return;
-  }
-
-  fallbackWindow.opener = null;
   event.preventDefault();
 
   try {
-    const response = await fetch(downloadCvLink.href);
+    const response = await fetch("assets/cv.pdf");
     if (!response.ok) {
       throw new Error(`CV request failed with status ${response.status}`);
     }
 
-    const cvBlob = await response.blob();
+    const responseBlob = await response.blob();
+    const cvBlob = new Blob([responseBlob], { type: "application/octet-stream" });
     if (cvBlob.size === 0) {
       throw new Error("The CV download returned an empty file");
     }
@@ -699,13 +694,8 @@ downloadCvLink.addEventListener("click", async (event) => {
     downloadLink.remove();
     window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
   } catch (error) {
-    console.error("CV download failed; the direct PDF tab remains available.", error);
-    if (fallbackWindow.closed) {
-      const recoveryWindow = window.open(downloadCvLink.href, "_blank");
-      if (!recoveryWindow) {
-        window.location.assign(downloadCvLink.href);
-      }
-    }
+    console.error("CV download failed; opening the PDF in the current tab.", error);
+    window.location.href = "assets/cv.pdf";
   }
 });
 
